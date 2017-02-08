@@ -41,24 +41,31 @@ gr.short_description = 'Printer is broken again';
 gr.description = 'There is something wrong with the printer again, should we get a new one?';
 gr.insert();
 
-Update  Copy
+Update
+
 var gr = new GlideRecord('incident');
 gr.get('sys_id');
 gr.short_description = 'Printer needs a restart';
 gr.update();
 
-Delete  Copy
+
+Delete 
+
 var gr = new GlideRecord('incident');
 gr.get('sys_id');
 gr.deleteRecord(); //Delete the record
 
-DeleteMultiple  Copy
+
+DeleteMultiple 
+
 We don't use gr.query() here
 var gr = new GlideRecord('incident');
 gr.addQuery('active', false);
 gr.deleteMultiple(); //Delete all the queried records
 
-AddEncodedQuery  Copy
+
+AddEncodedQuery
+
 Encoded query strings can be copied directly from a filter, by right-clicking on the breadcrumbs
 var gr = new GlideRecord('incident');
 gr.addEncodedQuery('active=true^state=2'); //Encoded query
@@ -67,7 +74,9 @@ while(gr.next()) {
 	gs.log('Category is ' + gr.category);
 }
 
-GlideAggregate  Copy
+
+GlideAggregate 
+
 Other aggregates include COUNT, SUM, MIN, MAX, AVG
 var count = new GlideAggregate('incident');
 count.addQuery('active', 'true');
@@ -79,7 +88,9 @@ if(count.next()) {
 	gs.log('Found ' + incidents + ' incidents.');
 }
 
-OrderBy  Copy
+
+OrderBy
+
 .orderByDesc() can be used in the same way
 var gr = new GlideRecord('incident');
 gr.addQuery('active', true);
@@ -89,40 +100,52 @@ while(gr.next()) {
 	gs.log('Category is ' + gr.category);
 }
 
-AddNullQuery  Copy
+
+AddNullQuery
+
 .addNotNullQuery() can also be used to find non-empty fields
 var gr = new GlideRecord('incident');
 gr.addNullQuery('caller_id');
 gr.query();
 
-AddActiveQuery  Copy
+
+AddActiveQuery 
+
 Same as adding gr.addQuery('active', true);
 var gr = new GlideRecord('incident');
 gr.addActiveQuery();
 gr.query();
 
-GetRowCount  Copy
+
+GetRowCount 
+
 Note that GlideAggregate is better performance wise
 var gr = new GlideRecord('incident');
 gr.addQuery('caller_id', 'Jesper_ServiceHow');
 gr.query();
 gs.log('Jespers incidents: ' + gr.getRowCount());
 
-SetLimit  Copy
+
+SetLimit
+
 Works with orderBy
 //Limit the query to 10 incidents
 var gr = new GlideRecord('incident');
 gr.setLimit(10);
 gr.query();
 
-ChooseWindow  Copy
+
+ChooseWindow 
+
 ChooseWindow will return all records between the first parameter(inclusive) and the second parameter(exclusive), so this example will return the 10 incidents between record 10-19 both inclusive. Works with orderBy
 //Limit the query to 10 incidents
 var gr = new GlideRecord('incident');
 gr.chooseWindow(10, 20);
 gr.query();
 
-SetWorkflow  Copy
+
+SetWorkflow
+
 This will enable/disable the triggering of business rules
 var gr = new GlideRecord('incident');
 gr.addNullQuery('short_description');
@@ -133,8 +156,10 @@ while(gr.next()){
 	gr.update();
 }
 
-AutoSysFields  Copy
+
+AutoSysFields
 Will not update fields such as sys_updated_on, sys_updated_by, etc.
+
 var gr = new GlideRecord('incident');
 gr.addNullQuery('short_description');
 gr.query();
@@ -144,8 +169,11 @@ while(gr.next()){
 	gr.update();
 }
 
-SetForceUpdate  Copy
+
+SetForceUpdate 
 This will force an update, even when no fields are changed
+
+
 var gr = new GlideRecord('incident');
 gr.query();
 while(gr.next()) {
@@ -153,10 +181,12 @@ while(gr.next()) {
 	gr.update();
 }
 
-SetAbortAction  Copy
+
+SetAbortAction
 Set the next database operation (create, update, delete) to be aborted
 //Standard date comparison of a start date that must be set before an end date
 //Copy/pasted from http://wiki.servicenow.com/index.php?title=GlideRecord#setAbortAction
+
 if ((!current.u_date1.nil()) && (!current.u_date2.nil())) {
 	var start = current.u_date1.getGlideObject().getNumericValue();
 	var end = current.u_date2.getGlideObject().getNumericValue();
@@ -167,7 +197,9 @@ if ((!current.u_date1.nil()) && (!current.u_date2.nil())) {
 	}
 }
 
-Operators  Copy
+
+
+Operators
 addQuery defaults to an equals (=) operator, but it is possible to include a 3rd parameter to the addQuery, with a different operator
 // =
 //Equals (this is the same as not including the 3rd parameter)
